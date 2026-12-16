@@ -1,0 +1,46 @@
+﻿@model IEnumerable<EcommerceApi.Models.Producto>
+@{
+    ViewData["Title"] = "Lista de Productos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-primary mb-0">Productos Registrados</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Nuevo Producto</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.Nombre</td>
+                            <td>@(item.Categoria?.Nombre ?? $"ID {item.CategoriaId}")</td>
+                            <td>@item.Precio.ToString("C")</td>
+                            <td>@item.Stock</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">No hay productos registrados todavía.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -16,7 +16,7 @@ builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
 builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
 builder.Services.AddScoped<IEcommerceService, EcommerceService>();
 
-builder.Services.AddControllers();
+builder.Services.AddControllersWithViews();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -26,10 +26,15 @@ app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "EcommerceApi v1");
-    c.RoutePrefix = string.Empty; // Abre Swagger directo en http://localhost:5009
+    c.RoutePrefix = "swagger";
 });
 
+app.UseStaticFiles();
 app.UseAuthorization();
+
 app.MapControllers();
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Productos}/{action=Index}/{id?}");
 
 app.Run();
